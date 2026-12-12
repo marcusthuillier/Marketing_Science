@@ -1,0 +1,27 @@
+n_coaching_changes=22
+n_changes_with_10_games_each_side=19
+n_treated_players=201
+n_control_player_rows=5463
+n_seasons=9
+treated_team_pre_winpct=0.376
+control_team_pre_winpct=0.510
+y_min_naive_diff=0.169
+y_min_ipw_ate=-0.607
+y_min_ate_ci_low=-1.369
+y_min_ate_ci_high=0.297
+y_min_qini_area=-725.7352
+y_min_qini_perm_p=0.842
+y_min_segment_1=Q1 (lowest)|n_treated=52|actual_uplift=0.476
+y_min_segment_2=Q2|n_treated=42|actual_uplift=-0.737
+y_min_segment_3=Q3|n_treated=50|actual_uplift=-1.184
+y_min_segment_4=Q4 (highest)|n_treated=57|actual_uplift=-0.925
+y_gs36_naive_diff=0.328
+y_gs36_ipw_ate=0.131
+y_gs36_ate_ci_low=-0.072
+y_gs36_ate_ci_high=0.414
+y_gs36_qini_area=341.4559
+y_gs36_qini_perm_p=0.120
+y_gs36_segment_1=Q1 (lowest)|n_treated=43|actual_uplift=-0.152
+y_gs36_segment_2=Q2|n_treated=55|actual_uplift=-0.037
+y_gs36_segment_3=Q3|n_treated=53|actual_uplift=0.415
+y_gs36_segment_4=Q4 (highest)|n_treated=50|actual_uplift=0.438

@@ -1,0 +1,16 @@
+n_signings=6
+n_sotd_naive_up=3
+n_sotd_sc_positive=3
+n_sotd_significant_p10=0
+n_gd_significant_p10=0
+mean_sotd_naive=-0.015
+mean_sotd_sc=-0.302
+mean_gd_naive=0.455
+mean_gd_sc=0.411
+min_placebo_p_sotd=0.263
+min_placebo_p_gd=0.263
+n_donors_typical=19
+pooled_sotd_effect=-0.302
+pooled_sotd_p=0.618
+pooled_gd_effect=0.411
+pooled_gd_p=0.095

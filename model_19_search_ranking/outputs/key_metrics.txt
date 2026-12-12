@@ -1,0 +1,16 @@
+n_years=7
+n_candidates=23075
+n_matched_bd=209
+n_unmatched_bd=1
+model_mean_ndcg10=0.812
+model_mean_ndcg30=0.717
+model_mean_tau=0.355
+value_mean_ndcg10=0.685
+value_mean_ndcg30=0.599
+value_mean_tau=0.221
+goals_assists_mean_ndcg10=0.676
+goals_assists_mean_ndcg30=0.534
+goals_assists_mean_tau=0.241
+winner_in_model_top3=4
+winner_model_rank_1=2
+top_features=peak_value_m,cl_minutes,cl_goals,age,goals

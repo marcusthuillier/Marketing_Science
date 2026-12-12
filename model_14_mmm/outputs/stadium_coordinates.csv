@@ -1,0 +1,33 @@
+team,stadium,lat,lon,source
+Arsenal,Emirates Stadium,51.555,-0.10833333,https://en.wikipedia.org/wiki/Emirates_Stadium
+Aston Villa,Villa Park,52.50916667,-1.88472222,https://en.wikipedia.org/wiki/Villa_Park
+Bournemouth,Dean Court,50.73527778,-1.83833333,https://en.wikipedia.org/wiki/Dean_Court
+Brentford,Brentford Community Stadium,51.49083333,-0.28861111,https://en.wikipedia.org/wiki/Brentford_Community_Stadium
+Brighton,Falmer Stadium,50.86182222,-0.08327778,https://en.wikipedia.org/wiki/Falmer_Stadium
+Burnley,Turf Moor,53.78916667,-2.23027778,https://en.wikipedia.org/wiki/Turf_Moor
+Cardiff,Cardiff City Stadium,51.47278,-3.20306,https://en.wikipedia.org/wiki/Cardiff_City_Stadium
+Chelsea,Stamford Bridge (stadium),51.48166667,-0.19111111,https://en.wikipedia.org/wiki/Stamford_Bridge_(stadium)
+Crystal Palace,Selhurst Park,51.39833333,-0.08555556,https://en.wikipedia.org/wiki/Selhurst_Park
+Everton,Goodison Park,53.4389,-2.9664,https://en.wikipedia.org/wiki/Goodison_Park
+Fulham,Craven Cottage,51.475,-0.22166667,https://en.wikipedia.org/wiki/Craven_Cottage
+Huddersfield,Kirklees Stadium,53.65416667,-1.76833333,https://en.wikipedia.org/wiki/Kirklees_Stadium
+Hull,MKM Stadium,53.74611111,-0.36777778,https://en.wikipedia.org/wiki/MKM_Stadium
+Leeds,Elland Road,53.77777778,-1.57222222,https://en.wikipedia.org/wiki/Elland_Road
+Leicester,King Power Stadium,52.62027778,-1.14222222,https://en.wikipedia.org/wiki/King_Power_Stadium
+Liverpool,Anfield,53.43083333,-2.96083333,https://en.wikipedia.org/wiki/Anfield
+Man City,Etihad Stadium,53.483144,-2.20039,https://en.wikipedia.org/wiki/Etihad_Stadium
+Man United,Old Trafford,53.46305556,-2.29138889,https://en.wikipedia.org/wiki/Old_Trafford
+Middlesbrough,Riverside Stadium,54.57833333,-1.21694444,https://en.wikipedia.org/wiki/Riverside_Stadium
+Newcastle,St James' Park,54.97555556,-1.62166667,https://en.wikipedia.org/wiki/St_James'_Park
+Norwich,Carrow Road,52.62222222,1.30916667,https://en.wikipedia.org/wiki/Carrow_Road
+Nott'm Forest,City Ground,52.94,-1.13277778,https://en.wikipedia.org/wiki/City_Ground
+Sheffield United,Bramall Lane,53.37027778,-1.47083333,https://en.wikipedia.org/wiki/Bramall_Lane
+Southampton,St Mary's Stadium,50.90583333,-1.39111111,https://en.wikipedia.org/wiki/St_Mary's_Stadium
+Stoke,Bet365 Stadium,52.98833333,-2.17555556,https://en.wikipedia.org/wiki/Bet365_Stadium
+Sunderland,Stadium of Light,54.91442907,-1.38817297,https://en.wikipedia.org/wiki/Stadium_of_Light
+Swansea,Swansea.com Stadium,51.6422,-3.9351,https://en.wikipedia.org/wiki/Swansea.com_Stadium
+Tottenham,Tottenham Hotspur Stadium,51.6044,-0.0664,https://en.wikipedia.org/wiki/Tottenham_Hotspur_Stadium
+Watford,Vicarage Road,51.64972222,-0.40138889,https://en.wikipedia.org/wiki/Vicarage_Road
+West Brom,The Hawthorns,52.50916667,-1.96388889,https://en.wikipedia.org/wiki/The_Hawthorns
+West Ham,London Stadium,51.5386,-0.0164,https://en.wikipedia.org/wiki/London_Stadium
+Wolves,Molineux Stadium,52.59027778,-2.13027778,https://en.wikipedia.org/wiki/Molineux_Stadium

@@ -26,43 +26,25 @@ SEASONS = ["1516", "1617", "1718", "1819", "1920", "2021", "2122", "2223"]
 BASE_URL = "https://www.football-data.co.uk/mmz4281/{season}/E0.csv"
 
 # ---------------------------------------------------------------------------
-# Travel distances (km) — hardcoded approximate values
+# Travel distances (km): great-circle distance between the two clubs' stadiums.
+# Coordinates come from each stadium's Wikipedia article (fetch_stadiums.py ->
+# outputs/stadium_coordinates.csv records the source page for every club).
 # ---------------------------------------------------------------------------
 
-TRAVEL_PAIRS = {
-    frozenset(["Arsenal", "Chelsea"]): 12,
-    frozenset(["Arsenal", "Liverpool"]): 290,
-    frozenset(["Arsenal", "Man City"]): 295,
-    frozenset(["Arsenal", "Man United"]): 295,
-    frozenset(["Arsenal", "Tottenham"]): 10,
-    frozenset(["Chelsea", "Liverpool"]): 295,
-    frozenset(["Chelsea", "Man City"]): 300,
-    frozenset(["Chelsea", "Man United"]): 305,
-    frozenset(["Chelsea", "Tottenham"]): 11,
-    frozenset(["Liverpool", "Man City"]): 55,
-    frozenset(["Liverpool", "Man United"]): 55,
-    frozenset(["Liverpool", "Tottenham"]): 295,
-    frozenset(["Man City", "Man United"]): 10,
-    frozenset(["Man City", "Tottenham"]): 295,
-    frozenset(["Man United", "Tottenham"]): 300,
-}
-
-TEAM_NAME_MAP = {
-    "Man City": "Man City", "Manchester City": "Man City",
-    "Man United": "Man United", "Manchester United": "Man United",
-    "Tottenham": "Tottenham", "Spurs": "Tottenham",
-    "Arsenal": "Arsenal", "Chelsea": "Chelsea", "Liverpool": "Liverpool",
-}
+def load_stadiums():
+    st = pd.read_csv(os.path.join(OUTPUTS_DIR, 'stadium_coordinates.csv'))
+    return {r.team: (r.lat, r.lon) for r in st.itertuples()}
 
 
-def normalise_team(name):
-    return TEAM_NAME_MAP.get(name, name)
+STADIUMS = load_stadiums()
 
 
 def get_travel_km(home_team, away_team):
-    h = normalise_team(home_team)
-    a = normalise_team(away_team)
-    return TRAVEL_PAIRS.get(frozenset([h, a]), 150)
+    (lat1, lon1), (lat2, lon2) = STADIUMS[home_team], STADIUMS[away_team]
+    p1, p2 = np.radians(lat1), np.radians(lat2)
+    dphi, dlmb = p2 - p1, np.radians(lon2 - lon1)
+    a = np.sin(dphi / 2) ** 2 + np.cos(p1) * np.cos(p2) * np.sin(dlmb / 2) ** 2
+    return float(6371.0 * 2 * np.arcsin(np.sqrt(a)))
 
 
 # ---------------------------------------------------------------------------
@@ -113,7 +95,9 @@ def parse_raw(df_raw):
     keep = REQUIRED_COLS + ['season']
     df = df_raw[df_raw.columns.intersection(keep)].copy()
     df = df.dropna(subset=REQUIRED_COLS)
-    df['Date'] = pd.to_datetime(df['Date'], dayfirst=True, errors='coerce')
+    # football-data.co.uk mixes dd/mm/yy (2016-17) and dd/mm/yyyy; a single inferred format
+    # silently dropped all of 2016-17 before this fix.
+    df['Date'] = pd.to_datetime(df['Date'], dayfirst=True, format='mixed', errors='coerce')
     df = df.dropna(subset=['Date'])
     df['FTHG'] = pd.to_numeric(df['FTHG'], errors='coerce')
     df['FTAG'] = pd.to_numeric(df['FTAG'], errors='coerce')
@@ -185,12 +169,15 @@ def add_travel_and_stage(df):
     )
     # Season stage: each team's match number within the season
     match_count = {}
-    stages = []
+    st_h, st_a = [], []
     for _, row in df.iterrows():
-        key = (row['HomeTeam'], row['season'])
-        match_count[key] = match_count.get(key, 0) + 1
-        stages.append(match_count[key])
-    df['season_stage'] = stages
+        for team, out in ((row['HomeTeam'], st_h), (row['AwayTeam'], st_a)):
+            key = (team, row['season'])
+            match_count[key] = match_count.get(key, 0) + 1
+            out.append(match_count[key])
+    df['season_stage_home'] = st_h
+    df['season_stage_away'] = st_a
+    df['season_stage'] = st_h  # kept for match_features.csv
     return df
 
 
@@ -228,10 +215,15 @@ def saturation(series, alpha):
     return arr / (arr + alpha)
 
 
-def apply_mmm_transforms(df):
-    # Saturation: rest (alpha=4 means 4-day rest = 50% of max benefit)
-    df['sat_rest_home'] = saturation(df['rest_days_home'], alpha=4)
-    df['sat_rest_away'] = saturation(df['rest_days_away'], alpha=4)
+REST_ALPHA = 4          # set by choose_rest_alpha() in main()
+REST_ALPHA_GRID = [1, 2, 3, 4, 6, 8, 12]
+
+
+def apply_mmm_transforms(df, rest_alpha=None):
+    # Saturation: rest. alpha = days of rest that deliver half of the maximum benefit.
+    a = REST_ALPHA if rest_alpha is None else rest_alpha
+    df['sat_rest_home'] = saturation(df['rest_days_home'], alpha=a)
+    df['sat_rest_away'] = saturation(df['rest_days_away'], alpha=a)
 
     # Saturation: travel (alpha=100 km)
     df['sat_travel'] = saturation(df['travel_km'], alpha=100)
@@ -274,7 +266,7 @@ def build_model_df(df):
             'adstock_form': r['adstock_form_home'],
             'adstock_opp_form': r['adstock_form_away'],
             'sat_travel': 0.0,
-            'season_stage': r['season_stage'],
+            'season_stage': r['season_stage_home'],
             'goals_scored': r['FTHG'],
         })
         # Away row
@@ -289,7 +281,7 @@ def build_model_df(df):
             'adstock_form': r['adstock_form_away'],
             'adstock_opp_form': r['adstock_form_home'],
             'sat_travel': r['sat_travel'],
-            'season_stage': r['season_stage'],
+            'season_stage': r['season_stage_away'],
             'goals_scored': r['FTAG'],
         })
 
@@ -409,11 +401,31 @@ def decompose_contributions(model_df, coefs_orig, intercept_orig):
 # 8. Saturation curve for rest_days
 # ---------------------------------------------------------------------------
 
+def choose_rest_alpha(df):
+    """Pick the rest saturation half-point by 5-fold CV R2 instead of assuming it."""
+    scores = {}
+    for a in REST_ALPHA_GRID:
+        md = build_model_df(apply_mmm_transforms(df.copy(), rest_alpha=a))
+        X = StandardScaler().fit_transform(md[FEATURES].values)
+        kf = KFold(n_splits=5, shuffle=True, random_state=RANDOM_STATE)
+        scores[a] = cross_val_score(Ridge(alpha=1.0), X, md['goals_scored'].values, cv=kf, scoring='r2').mean()
+    best = max(scores, key=scores.get)
+    print("Rest saturation alpha by CV R2:", {k: round(v, 5) for k, v in scores.items()}, "-> best", best)
+    return best, scores
+
+
+def ols_significance(model_df):
+    """OLS with robust (HC3) errors on the same features: p-values Ridge doesn't give."""
+    import statsmodels.api as sm
+    X = sm.add_constant(model_df[FEATURES].astype(float))
+    return sm.OLS(model_df['goals_scored'].astype(float), X).fit(cov_type='HC3')
+
+
 def compute_saturation_curves():
-    alpha = 4
+    alpha = REST_ALPHA
     rows = [{'rest_days': d, 'sat_rest': round(d / (d + alpha), 4)} for d in range(1, 15)]
     df_sat = pd.DataFrame(rows)
-    print("\nSaturation curve for rest_days (alpha=4):")
+    print(f"\nSaturation curve for rest_days (alpha={alpha}):")
     print(df_sat.to_string(index=False))
     return df_sat
 
@@ -508,6 +520,8 @@ def main():
     df = add_travel_and_stage(df)
 
     print("\n[4/6] Applying MMM transformations (adstock + saturation)...")
+    global REST_ALPHA
+    REST_ALPHA, alpha_scores = choose_rest_alpha(df)
     df = apply_mmm_transforms(df)
 
     print("\n[5/6] Building model dataset & running regression...")
@@ -520,6 +534,20 @@ def main():
     sat_df = compute_saturation_curves()
     metrics = save_all_outputs(df, model_df, contrib_df, sat_df,
                                coefs_orig, intercept_orig, ridge_r2, ridge_mae)
+
+    ols = ols_significance(model_df)
+    avg_pred = contrib_df['predicted'].mean()
+    extra = [f"rest_alpha_cv={REST_ALPHA}",
+             "rest_alpha_grid_r2=" + ";".join(f"{k}:{v:.5f}" for k, v in alpha_scores.items())]
+    for feat, col in [('sat_rest', 'rest'), ('home_advantage', 'home_adv'), ('adstock_form', 'form'),
+                      ('adstock_opp_form', 'opp_form'), ('season_stage', 'season_stage'), ('sat_travel', 'travel')]:
+        extra.append(f"{col}_avg_goals={contrib_df[col].mean():.4f}")
+        extra.append(f"{col}_pct_of_pred={contrib_df[col].mean() / avg_pred * 100:.1f}")
+        extra.append(f"{col}_ols_p={ols.pvalues[feat]:.4g}")
+    extra.append(f"avg_travel_km_away={df['travel_km'].mean():.1f}")
+    with open(os.path.join(OUTPUTS_DIR, 'key_metrics.txt'), 'a') as f:
+        f.write('\n'.join(extra) + '\n')
+    print("\n".join(extra))
 
     print("\nModel 14 complete. Outputs saved to outputs/")
     return metrics

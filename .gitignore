@@ -11,3 +11,7 @@ __pycache__/
 
 # Jupyter checkpoints
 .ipynb_checkpoints/
+
+# Raw data caches (re-downloaded automatically by each model script)
+**/outputs/_raw/
+**/outputs/_gamelog_*.csv
