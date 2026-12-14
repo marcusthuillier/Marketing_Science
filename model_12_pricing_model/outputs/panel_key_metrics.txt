@@ -1,0 +1,16 @@
+n_obs=260
+n_teams=30
+years=2007-2015
+n_seasons=9
+mean_within_team_sd_log_price=0.128
+cross_section_elasticity=0.380
+cross_section_p=0.0000
+within_team_elasticity=0.328
+within_team_p=0.0011
+within_team_ci=[0.131,0.524]
+within_team_win_elasticity=0.491
+within_team_win_p=0.0000
+first_diff_elasticity=0.100
+first_diff_p=0.2614
+first_diff_ci=[-0.074,0.274]
+first_diff_n=200

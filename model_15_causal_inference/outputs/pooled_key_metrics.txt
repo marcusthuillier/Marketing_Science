@@ -1,0 +1,21 @@
+n_events=257
+leagues=GB1,ES1,IT1,L1,FR1
+seasons=2012-2024
+window=10
+pre_pts_treated=0.892 controls=0.934
+pre_gd_treated=-0.606 controls=-0.575
+pre_sotd_treated=-0.952 controls=-0.929
+sotd_naive=0.449 ci=[0.257,0.648]
+sotd_ctrl_change=0.227 ci=[0.104,0.345]
+sotd_effect=0.221 ci=[0.032,0.406]
+sotd_share_improved_naive=0.603
+gd_naive=0.380 ci=[0.284,0.474]
+gd_ctrl_change=0.289 ci=[0.239,0.338]
+gd_effect=0.091 ci=[-0.006,0.192]
+gd_share_improved_naive=0.646
+pts_naive=0.347 ci=[0.284,0.411]
+pts_ctrl_change=0.281 ci=[0.244,0.316]
+pts_effect=0.066 ci=[0.001,0.125]
+pts_share_improved_naive=0.704
+sotd_effect_se=0.096
+sotd_mde_80pct=0.268

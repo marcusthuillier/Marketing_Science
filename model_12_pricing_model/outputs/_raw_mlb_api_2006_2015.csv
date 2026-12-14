@@ -1,0 +1,301 @@
+year,team_id,nickname,venue_id,venue,attendance,W,L,playoff
+2006,133,Athletics,10,McAfee Coliseum,1976625,93,69,1
+2006,134,Pirates,31,PNC Park,1861549,67,95,0
+2006,135,Padres,2680,PETCO Park,2659754,88,74,1
+2006,136,Mariners,680,Safeco Field,2481375,78,84,0
+2006,137,Giants,2395,AT&T Park,3129785,76,85,0
+2006,138,Cardinals,2889,Busch Stadium,3407114,83,78,1
+2006,139,Devil Rays,12,Tropicana Field,1371963,61,101,0
+2006,140,Rangers,13,Ameriquest Field,2388757,80,82,0
+2006,141,Blue Jays,14,Rogers Centre,2302212,87,75,0
+2006,142,Twins,8,Hubert H. Humphrey Metrodome,2285018,96,66,1
+2006,143,Phillies,2681,Citizens Bank Park,2701815,85,77,0
+2006,144,Braves,16,Turner Field,2550524,79,83,0
+2006,145,White Sox,4,U.S. Cellular Field,2957411,90,72,0
+2006,146,Marlins,20,Dolphin Stadium,1164134,78,84,0
+2006,147,Yankees,9,Yankee Stadium I,4243780,97,65,1
+2006,158,Brewers,32,Miller Park,2335643,75,87,0
+2006,108,Angels,1,Angel Stadium of Anaheim,3406790,89,73,0
+2006,109,Diamondbacks,15,Chase Field,2108870,76,86,0
+2006,110,Orioles,2,Oriole Park at Camden Yards,2153139,70,92,0
+2006,111,Red Sox,3,Fenway Park,2930588,86,76,0
+2006,112,Cubs,17,Wrigley Field,3123215,66,96,0
+2006,113,Reds,2602,Great American Ball Park,2134633,80,82,0
+2006,114,Indians,5,Jacobs Field,1997936,78,84,0
+2006,115,Rockies,19,Coors Field,2104362,76,86,0
+2006,116,Tigers,2394,Comerica Park,2595937,95,67,1
+2006,117,Astros,2392,Minute Maid Park,3022763,82,80,0
+2006,118,Royals,7,Kauffman Stadium,1372638,62,100,0
+2006,119,Dodgers,22,Dodger Stadium,3758545,88,74,1
+2006,120,Nationals,2721,Robert F. Kennedy Memorial Stadium,2153058,71,91,0
+2006,121,Mets,25,Shea Stadium,3379535,97,65,1
+2007,133,Athletics,10,McAfee Coliseum,1921834,76,86,0
+2007,134,Pirates,31,PNC Park,1749142,68,94,0
+2007,135,Padres,2680,PETCO Park,2790074,89,74,0
+2007,136,Mariners,680,Safeco Field,2672485,88,74,0
+2007,137,Giants,2395,AT&T Park,3223217,71,91,0
+2007,138,Cardinals,2889,Busch Stadium,3552180,78,84,0
+2007,139,Devil Rays,12,Tropicana Field,1387603,66,96,0
+2007,140,Rangers,13,Rangers Ballpark in Arlington,2353862,75,87,0
+2007,141,Blue Jays,14,Rogers Centre,2360648,83,79,0
+2007,142,Twins,8,Hubert H. Humphrey Metrodome,2296347,79,83,0
+2007,143,Phillies,2681,Citizens Bank Park,3108325,89,73,1
+2007,144,Braves,16,Turner Field,2745210,84,78,0
+2007,145,White Sox,4,U.S. Cellular Field,2684395,72,90,0
+2007,146,Marlins,20,Dolphin Stadium,1370511,71,91,0
+2007,147,Yankees,9,Yankee Stadium I,4271083,94,68,1
+2007,158,Brewers,32,Miller Park,2869144,83,79,0
+2007,108,Angels,1,Angel Stadium of Anaheim,3365632,94,68,1
+2007,109,Diamondbacks,15,Chase Field,2325413,90,72,1
+2007,110,Orioles,2,Oriole Park at Camden Yards,2164822,69,93,0
+2007,111,Red Sox,3,Fenway Park,2971025,96,66,1
+2007,112,Cubs,17,Wrigley Field,3252462,85,77,1
+2007,113,Reds,2602,Great American Ball Park,2058593,72,90,0
+2007,114,Indians,5,Jacobs Field,2275916,96,66,1
+2007,115,Rockies,19,Coors Field,2376250,90,73,1
+2007,116,Tigers,2394,Comerica Park,3047139,88,74,0
+2007,117,Astros,2392,Minute Maid Park,3020405,73,89,0
+2007,118,Royals,7,Kauffman Stadium,1616867,69,93,0
+2007,119,Dodgers,22,Dodger Stadium,3857036,82,80,0
+2007,120,Nationals,2721,Robert F. Kennedy Memorial Stadium,1961606,73,89,0
+2007,121,Mets,25,Shea Stadium,3853949,88,74,0
+2008,133,Athletics,10,McAfee Coliseum,1665256,75,86,0
+2008,134,Pirates,31,PNC Park,1609076,67,95,0
+2008,135,Padres,2680,PETCO Park,2427535,63,99,0
+2008,136,Mariners,680,Safeco Field,2332530,61,101,0
+2008,137,Giants,2395,AT&T Park,2863845,72,90,0
+2008,138,Cardinals,2889,Busch Stadium,3433174,86,76,0
+2008,139,Rays,12,Tropicana Field,1811982,97,65,1
+2008,140,Rangers,13,Rangers Ballpark in Arlington,1945901,79,83,0
+2008,141,Blue Jays,14,Rogers Centre,2400416,86,76,0
+2008,142,Twins,8,Hubert H. Humphrey Metrodome,2302431,88,75,0
+2008,143,Phillies,2681,Citizens Bank Park,3422583,92,70,1
+2008,144,Braves,16,Turner Field,2532834,72,90,0
+2008,145,White Sox,4,U.S. Cellular Field,2500642,89,74,1
+2008,146,Marlins,20,Dolphin Stadium,1335075,84,77,0
+2008,147,Yankees,9,Yankee Stadium I,4247123,89,73,0
+2008,158,Brewers,32,Miller Park,3068458,90,72,1
+2008,108,Angels,1,Angel Stadium of Anaheim,3336744,100,62,1
+2008,109,D-backs,15,Chase Field,2509058,82,80,0
+2008,110,Orioles,2,Oriole Park at Camden Yards,1950077,68,93,0
+2008,111,Red Sox,3,Fenway Park,3048248,95,67,1
+2008,112,Cubs,17,Wrigley Field,3300200,97,64,1
+2008,113,Reds,2602,Great American Ball Park,2058630,74,88,0
+2008,114,Indians,5,Progressive Field,2182087,81,81,0
+2008,115,Rockies,19,Coors Field,2650188,74,88,0
+2008,116,Tigers,2394,Comerica Park,3202645,74,88,0
+2008,117,Astros,2392,Minute Maid Park,2779287,86,75,0
+2008,118,Royals,7,Kauffman Stadium,1578922,75,87,0
+2008,119,Dodgers,22,Dodger Stadium,3730733,84,78,1
+2008,120,Nationals,3309,Nationals Park,2321832,59,102,0
+2008,121,Mets,25,Shea Stadium,4021534,89,73,0
+2009,133,Athletics,10,Oakland Coliseum,1408783,75,87,0
+2009,134,Pirates,31,PNC Park,1577853,62,99,0
+2009,135,Padres,2680,PETCO Park,1919603,75,87,0
+2009,136,Mariners,680,Safeco Field,2196460,85,77,0
+2009,137,Giants,2395,AT&T Park,2862111,88,74,0
+2009,138,Cardinals,2889,Busch Stadium,3343252,91,71,1
+2009,139,Rays,12,Tropicana Field,1874962,84,78,0
+2009,140,Rangers,13,Rangers Ballpark in Arlington,2156016,87,75,0
+2009,141,Blue Jays,14,Rogers Centre,1876129,75,87,0
+2009,142,Twins,8,Hubert H. Humphrey Metrodome,2416237,87,76,1
+2009,143,Phillies,2681,Citizens Bank Park,3600693,93,69,1
+2009,144,Braves,16,Turner Field,2373631,86,76,0
+2009,145,White Sox,4,U.S. Cellular Field,2284163,79,83,0
+2009,146,Marlins,20,Land Shark Stadium,1464109,87,75,0
+2009,147,Yankees,3313,Yankee Stadium,3674495,103,59,1
+2009,158,Brewers,32,Miller Park,3037451,80,82,0
+2009,108,Angels,1,Angel Stadium of Anaheim,3240374,97,65,1
+2009,109,D-backs,15,Chase Field,2128799,70,92,0
+2009,110,Orioles,2,Oriole Park at Camden Yards,1907163,64,98,0
+2009,111,Red Sox,3,Fenway Park,3062699,95,67,1
+2009,112,Cubs,17,Wrigley Field,3168859,83,78,0
+2009,113,Reds,2602,Great American Ball Park,1747919,78,84,0
+2009,114,Indians,5,Progressive Field,1776904,65,97,0
+2009,115,Rockies,19,Coors Field,2665080,92,70,1
+2009,116,Tigers,2394,Comerica Park,2567193,86,77,0
+2009,117,Astros,2392,Minute Maid Park,2521076,74,88,0
+2009,118,Royals,7,Kauffman Stadium,1797887,65,97,0
+2009,119,Dodgers,22,Dodger Stadium,3761651,95,67,1
+2009,120,Nationals,3309,Nationals Park,1817202,59,103,0
+2009,121,Mets,3289,Citi Field,3135904,70,92,0
+2010,133,Athletics,10,Oakland Coliseum,1418391,81,81,0
+2010,134,Pirates,31,PNC Park,1613399,57,105,0
+2010,135,Padres,2680,PETCO Park,2131774,90,72,0
+2010,136,Mariners,680,Safeco Field,2085950,61,101,0
+2010,137,Giants,2395,AT&T Park,3037443,92,70,1
+2010,138,Cardinals,2889,Busch Stadium,3301218,86,76,0
+2010,139,Rays,12,Tropicana Field,1843445,96,66,1
+2010,140,Rangers,13,Rangers Ballpark in Arlington,2505171,90,72,1
+2010,141,Blue Jays,14,Rogers Centre,1495482,85,77,0
+2010,142,Twins,3312,Target Field,3223640,94,68,1
+2010,143,Phillies,2681,Citizens Bank Park,3777322,97,65,1
+2010,144,Braves,16,Turner Field,2510119,91,71,1
+2010,145,White Sox,4,U.S. Cellular Field,2194378,88,74,0
+2010,146,Marlins,20,Sun Life Stadium,1535226,80,82,0
+2010,147,Yankees,3313,Yankee Stadium,3765807,95,67,1
+2010,158,Brewers,32,Miller Park,2776531,77,85,0
+2010,108,Angels,1,Angel Stadium of Anaheim,3250756,80,82,0
+2010,109,D-backs,15,Chase Field,2057135,65,97,0
+2010,110,Orioles,2,Oriole Park at Camden Yards,1733019,66,96,0
+2010,111,Red Sox,3,Fenway Park,3046444,89,73,0
+2010,112,Cubs,17,Wrigley Field,3062973,75,87,0
+2010,113,Reds,2602,Great American Ball Park,2060550,91,71,1
+2010,114,Indians,5,Progressive Field,1394812,69,93,0
+2010,115,Rockies,19,Coors Field,2875245,83,79,0
+2010,116,Tigers,2394,Comerica Park,2461237,81,81,0
+2010,117,Astros,2392,Minute Maid Park,2331490,76,86,0
+2010,118,Royals,7,Kauffman Stadium,1615326,67,95,0
+2010,119,Dodgers,22,Dodger Stadium,3562320,80,82,0
+2010,120,Nationals,3309,Nationals Park,1828066,69,93,0
+2010,121,Mets,3289,Citi Field,2559738,79,83,0
+2011,133,Athletics,10,Oakland Coliseum,1476781,74,88,0
+2011,134,Pirates,31,PNC Park,1940429,72,90,0
+2011,135,Padres,2680,PETCO Park,2143018,71,91,0
+2011,136,Mariners,680,Safeco Field,1940056,67,95,0
+2011,137,Giants,2395,AT&T Park,3387303,86,76,0
+2011,138,Cardinals,2889,Busch Stadium,3093954,90,72,1
+2011,139,Rays,12,Tropicana Field,1529188,91,71,1
+2011,140,Rangers,13,Rangers Ballpark in Arlington,2946949,96,66,1
+2011,141,Blue Jays,14,Rogers Centre,1818103,81,81,0
+2011,142,Twins,3312,Target Field,3168107,63,99,0
+2011,143,Phillies,2681,Citizens Bank Park,3680718,102,60,1
+2011,144,Braves,16,Turner Field,2372940,89,73,0
+2011,145,White Sox,4,U.S. Cellular Field,2001262,79,83,0
+2011,146,Marlins,20,Sun Life Stadium,1477462,72,90,0
+2011,147,Yankees,3313,Yankee Stadium,3653700,97,65,1
+2011,158,Brewers,32,Miller Park,3071373,96,66,1
+2011,108,Angels,1,Angel Stadium of Anaheim,3166321,86,76,0
+2011,109,D-backs,15,Chase Field,2107095,94,68,1
+2011,110,Orioles,2,Oriole Park at Camden Yards,1755461,69,93,0
+2011,111,Red Sox,3,Fenway Park,3054001,90,72,0
+2011,112,Cubs,17,Wrigley Field,3017966,71,91,0
+2011,113,Reds,2602,Great American Ball Park,2213498,79,83,0
+2011,114,Indians,5,Progressive Field,1840835,80,82,0
+2011,115,Rockies,19,Coors Field,2897068,73,89,0
+2011,116,Tigers,2394,Comerica Park,2642045,95,67,1
+2011,117,Astros,2392,Minute Maid Park,2067016,56,106,0
+2011,118,Royals,7,Kauffman Stadium,1724773,71,91,0
+2011,119,Dodgers,22,Dodger Stadium,2934808,82,79,0
+2011,120,Nationals,3309,Nationals Park,1940480,80,81,0
+2011,121,Mets,3289,Citi Field,2352596,77,85,0
+2012,133,Athletics,10,Oakland Coliseum,1679013,94,68,1
+2012,134,Pirates,31,PNC Park,2091918,79,83,0
+2012,135,Padres,2680,Petco Park,2123721,76,86,0
+2012,136,Mariners,680,Safeco Field,1721920,75,87,0
+2012,137,Giants,2395,AT&T Park,3377371,94,68,1
+2012,138,Cardinals,2889,Busch Stadium,3262109,88,74,1
+2012,139,Rays,12,Tropicana Field,1559681,90,72,0
+2012,140,Rangers,13,Rangers Ballpark in Arlington,3460280,93,69,1
+2012,141,Blue Jays,14,Rogers Centre,2099663,73,89,0
+2012,142,Twins,3312,Target Field,2776354,66,96,0
+2012,143,Phillies,2681,Citizens Bank Park,3565718,81,81,0
+2012,144,Braves,16,Turner Field,2420171,94,68,1
+2012,145,White Sox,4,U.S. Cellular Field,1965955,85,77,0
+2012,146,Marlins,4169,Marlins Park,2219444,69,93,0
+2012,147,Yankees,3313,Yankee Stadium,3542406,95,67,1
+2012,158,Brewers,32,Miller Park,2831385,83,79,0
+2012,108,Angels,1,Angel Stadium of Anaheim,3061770,89,73,0
+2012,109,D-backs,15,Chase Field,2177617,81,81,0
+2012,110,Orioles,2,Oriole Park at Camden Yards,2102240,93,69,1
+2012,111,Red Sox,3,Fenway Park,3043003,69,93,0
+2012,112,Cubs,17,Wrigley Field,2882756,61,101,0
+2012,113,Reds,2602,Great American Ball Park,2347251,97,65,1
+2012,114,Indians,5,Progressive Field,1603596,68,94,0
+2012,115,Rockies,19,Coors Field,2630458,64,98,0
+2012,116,Tigers,2394,Comerica Park,3028033,88,74,1
+2012,117,Astros,2392,Minute Maid Park,1607733,55,107,0
+2012,118,Royals,7,Kauffman Stadium,1739859,72,90,0
+2012,119,Dodgers,22,Dodger Stadium,3324246,86,76,0
+2012,120,Nationals,3309,Nationals Park,2370794,98,64,1
+2012,121,Mets,3289,Citi Field,2242803,74,88,0
+2013,133,Athletics,10,O.co Coliseum,1809302,96,66,1
+2013,134,Pirates,31,PNC Park,2256862,94,68,1
+2013,135,Padres,2680,Petco Park,2166691,76,86,0
+2013,136,Mariners,680,Safeco Field,1761661,71,91,0
+2013,137,Giants,2395,AT&T Park,3369106,76,86,0
+2013,138,Cardinals,2889,Busch Stadium,3369769,97,65,1
+2013,139,Rays,12,Tropicana Field,1510300,92,71,1
+2013,140,Rangers,13,Rangers Ballpark in Arlington,3178273,91,72,0
+2013,141,Blue Jays,14,Rogers Centre,2536562,74,88,0
+2013,142,Twins,3312,Target Field,2477644,66,96,0
+2013,143,Phillies,2681,Citizens Bank Park,3012403,73,89,0
+2013,144,Braves,16,Turner Field,2548679,96,66,1
+2013,145,White Sox,4,U.S. Cellular Field,1768544,63,99,0
+2013,146,Marlins,4169,Marlins Park,1586322,62,100,0
+2013,147,Yankees,3313,Yankee Stadium,3279589,85,77,0
+2013,158,Brewers,32,Miller Park,2531115,74,88,0
+2013,108,Angels,1,Angel Stadium of Anaheim,3019532,78,84,0
+2013,109,D-backs,15,Chase Field,2134857,81,81,0
+2013,110,Orioles,2,Oriole Park at Camden Yards,2357561,85,77,0
+2013,111,Red Sox,3,Fenway Park,2833333,97,65,1
+2013,112,Cubs,17,Wrigley Field,2642682,66,96,0
+2013,113,Reds,2602,Great American Ball Park,2492059,90,72,1
+2013,114,Indians,5,Progressive Field,1572926,92,70,1
+2013,115,Rockies,19,Coors Field,2793828,74,88,0
+2013,116,Tigers,2394,Comerica Park,3083397,93,69,1
+2013,117,Astros,2392,Minute Maid Park,1651911,51,111,0
+2013,118,Royals,7,Kauffman Stadium,1750732,86,76,0
+2013,119,Dodgers,22,Dodger Stadium,3743527,92,70,1
+2013,120,Nationals,3309,Nationals Park,2652408,86,76,0
+2013,121,Mets,3289,Citi Field,2136655,74,88,0
+2014,133,Athletics,10,O.co Coliseum,2003628,88,74,1
+2014,134,Pirates,31,PNC Park,2442564,88,74,1
+2014,135,Padres,2680,Petco Park,2195373,77,85,0
+2014,136,Mariners,680,Safeco Field,2064334,87,75,0
+2014,137,Giants,2395,AT&T Park,3368697,88,74,1
+2014,138,Cardinals,2889,Busch Stadium,3540649,90,72,1
+2014,139,Rays,12,Tropicana Field,1446464,77,85,0
+2014,140,Rangers,13,Globe Life Park in Arlington,2718733,67,95,0
+2014,141,Blue Jays,14,Rogers Centre,2375525,83,79,0
+2014,142,Twins,3312,Target Field,2250606,70,92,0
+2014,143,Phillies,2681,Citizens Bank Park,2423852,73,89,0
+2014,144,Braves,16,Turner Field,2354305,79,83,0
+2014,145,White Sox,4,U.S. Cellular Field,1650821,73,89,0
+2014,146,Marlins,4169,Marlins Park,1732283,77,85,0
+2014,147,Yankees,3313,Yankee Stadium,3401624,84,78,0
+2014,158,Brewers,32,Miller Park,2797384,82,80,0
+2014,108,Angels,1,Angel Stadium of Anaheim,3095935,98,64,1
+2014,109,D-backs,15,Chase Field,2073730,64,98,0
+2014,110,Orioles,2,Oriole Park at Camden Yards,2464473,96,66,1
+2014,111,Red Sox,3,Fenway Park,2956089,71,91,0
+2014,112,Cubs,17,Wrigley Field,2652113,73,89,0
+2014,113,Reds,2602,Great American Ball Park,2476664,76,86,0
+2014,114,Indians,5,Progressive Field,1437393,85,77,0
+2014,115,Rockies,19,Coors Field,2680329,66,96,0
+2014,116,Tigers,2394,Comerica Park,2917209,90,72,1
+2014,117,Astros,2392,Minute Maid Park,1751829,70,92,0
+2014,118,Royals,7,Kauffman Stadium,1956482,89,73,1
+2014,119,Dodgers,22,Dodger Stadium,3782337,94,68,1
+2014,120,Nationals,3309,Nationals Park,2579389,96,66,1
+2014,121,Mets,3289,Citi Field,2148808,79,83,0
+2015,133,Athletics,10,O.co Coliseum,1768175,68,94,0
+2015,134,Pirates,31,PNC Park,2498596,98,64,1
+2015,135,Padres,2680,Petco Park,2459742,74,88,0
+2015,136,Mariners,680,Safeco Field,2193581,76,86,0
+2015,137,Giants,2395,AT&T Park,3375882,84,78,0
+2015,138,Cardinals,2889,Busch Stadium,3520889,100,62,1
+2015,139,Rays,12,Tropicana Field,1287054,80,82,0
+2015,140,Rangers,13,Globe Life Park in Arlington,2491875,88,74,1
+2015,141,Blue Jays,14,Rogers Centre,2794891,93,69,1
+2015,142,Twins,3312,Target Field,2220054,83,79,0
+2015,143,Phillies,2681,Citizens Bank Park,1831080,63,99,0
+2015,144,Braves,16,Turner Field,2001392,67,95,0
+2015,145,White Sox,4,U.S. Cellular Field,1755810,76,86,0
+2015,146,Marlins,4169,Marlins Park,1752235,71,91,0
+2015,147,Yankees,3313,Yankee Stadium,3193795,87,75,1
+2015,158,Brewers,32,Miller Park,2542558,68,94,0
+2015,108,Angels,1,Angel Stadium of Anaheim,3012765,85,77,0
+2015,109,D-backs,15,Chase Field,2080145,79,83,0
+2015,110,Orioles,2,Oriole Park at Camden Yards,2281202,81,81,0
+2015,111,Red Sox,3,Fenway Park,2880694,78,84,0
+2015,112,Cubs,17,Wrigley Field,2959812,97,65,1
+2015,113,Reds,2602,Great American Ball Park,2419506,64,98,0
+2015,114,Indians,5,Progressive Field,1388905,81,80,0
+2015,115,Rockies,19,Coors Field,2506789,68,94,0
+2015,116,Tigers,2394,Comerica Park,2726048,74,87,0
+2015,117,Astros,2392,Minute Maid Park,2153585,86,76,1
+2015,118,Royals,7,Kauffman Stadium,2708549,95,67,1
+2015,119,Dodgers,22,Dodger Stadium,3764815,92,70,1
+2015,120,Nationals,3309,Nationals Park,2619843,83,79,0
+2015,121,Mets,3289,Citi Field,2569753,90,72,1

@@ -1,0 +1,9 @@
+n_goals=945
+n_matches=380
+xt_max=0.318
+scorer_share_mean=0.888
+scorer_share_median=0.910
+finish_share_mean=0.755
+assister_share_mean_when_assisted=0.109
+share_of_goals_scorer_only=0.073
+mean_xg=0.277

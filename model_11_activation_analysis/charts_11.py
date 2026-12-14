@@ -32,8 +32,9 @@ sc.save(fig, OUT / "shap_importance.png")
 m = dict(l.strip().split("=") for l in open(OUT / "key_metrics.txt") if "=" in l)
 under, over = float(m["aha_below_rate"]), float(m["aha_above_rate"])
 n_under, n_over, base = int(m["aha_n_below"]), int(m["aha_n_above"]), float(m["success_rate"])
+T = int(float(m["aha_threshold"]))
 fig, ax = sc.new((8, 5.2))
-bars = ax.bar(["Debut before 23", "Debut at 23 or older"], [under * 100, over * 100],
+bars = ax.bar([f"Debut before {T}", f"Debut at {T} or older"], [under * 100, over * 100],
               color=[sc.SERIES[0], sc.NEUTRAL], width=0.5)
 sc.round_bars(ax, bars, radius=0.04)
 for x, (v, n) in enumerate([(under, n_under), (over, n_over)]):
@@ -44,7 +45,7 @@ ax.text(0.5, base * 100 + 1.2, f"All rookies: {base*100:.1f}%", ha="center", col
 ax.set_ylim(0, 70)
 ax.set_ylabel("Share with a long career (%)")
 ax.grid(axis="x", visible=False)
-ax.set_title(f"Debuting before 23 = {float(m['aha_lift']):.2f}x the success rate", pad=24)
+ax.set_title(f"Debuting before {T} = {float(m['aha_lift']):.2f}x the success rate", pad=24)
 sc.subtitle(ax, "Best age split found by scanning the 20th-80th percentile of rookie age")
-sc.source(fig, "Source: NBA stats API via nba_api · rookies with 5+ minutes per game")
+sc.source(fig, "Source: NBA stats API via nba_api · true rookies 1996-97 to 2015-16 with 5+ minutes per game")
 sc.save(fig, OUT / "aha_threshold_analysis.png")

@@ -79,10 +79,27 @@ def build_features(df_all):
     # Rookie row: player's first season
     rookies = df_all[df_all['SEASON_YEAR'] == df_all['FIRST_SEASON_YEAR']].copy()
 
-    # Filter: first season between 1990 and 2015 (inclusive)
-    rookies = rookies[(rookies['FIRST_SEASON_YEAR'] >= 1990) & (rookies['FIRST_SEASON_YEAR'] <= 2015)]
+    # Filter: first season between 1996 and 2015 (inclusive). The stats feed starts in 1996-97.
+    rookies = rookies[(rookies['FIRST_SEASON_YEAR'] >= 1996) & (rookies['FIRST_SEASON_YEAR'] <= 2015)]
+    print(f"\nFirst season in the data, 1996-2015: {len(rookies)}")
 
-    print(f"\nRookies after first-season year filter (1990-2015): {len(rookies)}")
+    # CORRECTION (2026-12-13): "first season in the data" is not "first NBA season". Everyone already in
+    # the league in 1996-97 (e.g. Robert Parish, age 43) used to count as a 1996-97 rookie. Keep only players
+    # whose first NBA season (the NBA player index's FROM_YEAR) is the season we see first.
+    idx = pd.read_csv(os.path.join(OUTPUTS_DIR, '_nba_all_players.csv'))
+    from_year = idx.set_index('PERSON_ID')['FROM_YEAR'].astype(int)
+    rookies['FROM_YEAR'] = rookies['PLAYER_ID'].map(from_year)
+    n_before = len(rookies)
+    rookies = rookies[rookies['FROM_YEAR'] == rookies['FIRST_SEASON_YEAR']].copy()
+    print(f"True rookies (debut season matches the NBA player index): {len(rookies)} "
+          f"(dropped {n_before - len(rookies)} players who debuted before the data starts)")
+
+    # Draft position (NBA draft history); undrafted players get pick 61 plus a flag
+    dh = pd.read_csv(os.path.join(OUTPUTS_DIR, '_nba_draft_history.csv'))
+    dh = dh[dh['DRAFT_TYPE'].fillna('Draft') == 'Draft'].sort_values('SEASON').drop_duplicates('PERSON_ID', keep='last')
+    rookies['DRAFT_PICK'] = rookies['PLAYER_ID'].map(dh.set_index('PERSON_ID')['OVERALL_PICK'])
+    rookies['UNDRAFTED'] = rookies['DRAFT_PICK'].isna().astype(int)
+    rookies['DRAFT_PICK'] = rookies['DRAFT_PICK'].fillna(61).clip(upper=61)
 
     # ---------------------------------------------------------------------------
     # 3. Success label: >= 5 seasons with MIN >= 1000
@@ -287,10 +304,48 @@ def aha_moment(rookies, top_feature):
 
 
 # ---------------------------------------------------------------------------
+# 8b. Draft-position control: does age still predict once you know where a player was drafted?
+# ---------------------------------------------------------------------------
+
+def draft_control(rookies):
+    import statsmodels.formula.api as smf
+    d = rookies.copy()
+    d['LOG_PICK'] = np.log(d['DRAFT_PICK'])
+    m_age = smf.logit('SUCCESS ~ AGE', d).fit(disp=0)
+    m_both = smf.logit('SUCCESS ~ AGE + LOG_PICK + UNDRAFTED', d).fit(disp=0)
+    cv = StratifiedKFold(n_splits=5, shuffle=True, random_state=RANDOM_STATE)
+
+    def auc(cols):
+        pipe = Pipeline([('s', StandardScaler()), ('c', LogisticRegression(max_iter=1000))])
+        return cross_val_score(pipe, d[cols].values, d['SUCCESS'].values, cv=cv, scoring='roc_auc').mean()
+
+    res = {
+        'age_or_per_year': float(np.exp(m_age.params['AGE'])),
+        'age_or_per_year_ctrl_draft': float(np.exp(m_both.params['AGE'])),
+        'age_p_ctrl_draft': float(m_both.pvalues['AGE']),
+        'auc_age_only': auc(['AGE']),
+        'auc_draft_only': auc(['LOG_PICK', 'UNDRAFTED']),
+        'auc_age_and_draft': auc(['AGE', 'LOG_PICK', 'UNDRAFTED']),
+        'auc_all_features_plus_draft': auc(FEATURES + ['LOG_PICK', 'UNDRAFTED']),
+    }
+    # age split inside each draft tier (young = under 22 at debut, i.e. entered at 21 or younger)
+    d['TIER'] = pd.cut(d['DRAFT_PICK'], [0, 14, 30, 60, 61], labels=['Lottery (1-14)', 'Picks 15-30', 'Second round', 'Undrafted'])
+    tiers = (d.assign(YOUNG=d['AGE'] < 22)
+              .groupby(['TIER', 'YOUNG'], observed=True)['SUCCESS'].agg(['mean', 'size']).unstack())
+    tiers.columns = [f"{a}_{'young' if b else 'older'}" for a, b in tiers.columns]
+    tiers.to_csv(os.path.join(OUTPUTS_DIR, 'age_within_draft_tier.csv'))
+    print("\nDraft-position control:")
+    for k, v in res.items():
+        print(f"  {k}: {v:.4f}")
+    print(tiers.round(3).to_string())
+    return res
+
+
+# ---------------------------------------------------------------------------
 # 9. Save key metrics
 # ---------------------------------------------------------------------------
 
-def save_metrics(rookies, lr_auc, xgb_auc, shap_df, top_feature, best_row):
+def save_metrics(rookies, lr_auc, xgb_auc, shap_df, top_feature, best_row, draft=None):
     n_rookies = len(rookies)
     success_rate = rookies['SUCCESS'].mean()
     top_shap = shap_df.iloc[0]['shap_importance']
@@ -320,7 +375,7 @@ def save_metrics(rookies, lr_auc, xgb_auc, shap_df, top_feature, best_row):
         f"aha_lift={best_row['lift']:.4f}",
         f"aha_n_above={best_row['n_above']}",
         f"aha_n_below={best_row['n_below']}",
-    ]
+    ] + [f"{k}={v:.4f}" for k, v in (draft or {}).items()]
 
     out_path = os.path.join(OUTPUTS_DIR, 'key_metrics.txt')
     with open(out_path, 'w') as f:
@@ -360,7 +415,9 @@ def main():
 
     aha_df, best_row = aha_moment(rookies, top_feature)
 
-    save_metrics(rookies, lr_auc, xgb_auc, shap_df, top_feature, best_row)
+    draft = draft_control(rookies)
+
+    save_metrics(rookies, lr_auc, xgb_auc, shap_df, top_feature, best_row, draft)
 
     print("\nModel 11 complete. All outputs saved to outputs/")
 

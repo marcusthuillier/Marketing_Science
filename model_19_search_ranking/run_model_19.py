@@ -7,7 +7,12 @@ Labels: Ballon d'Or final rankings 2016-2019 and 2021-2023 (Wikipedia; 2020 canc
 joint FIFA award with a different electorate). Relevance: winner 5, 2nd-3rd 4, 4th-10th 3, 11th-30th 2, else 0.
 Candidates & features: open Transfermarkt dataset. Window = Jan 1 to Oct 31 of the award year for 2016-2021
 (calendar-year award), Aug 1 to Jul 31 of the preceding season for 2022-2023 (season-based award).
-Candidate pool: players with >= 1,000 minutes in the window. Club competitions only: no World Cup or Euros.
+Candidate pool: players with >= 1,000 minutes in the window (club minutes).
+Tournaments (added 2026-12-13): the first version used club football only and blamed its biggest misses on the
+data having no tournaments. They were obtainable: fetch_tournaments.py pulls every World Cup, Euro, Copa America
+and AFCON squad in each voting window from Wikipedia, with how far each nation went. Feature tourn_stage = the
+furthest stage (1 group ... 6 winner) of any squad the player was in that year, 0 if none. Both models are run
+and reported: club-only (the original) and with tournaments.
 Features: minutes, goals, assists, G+A per 90, Champions League goals/assists/minutes and the club's
 furthest CL round, club league points per game, peak market value in the window, age, position.
 Model: LightGBM LambdaRank, query = award year, leave-one-year-out evaluation.
@@ -29,8 +34,10 @@ RAW = os.path.join(OUT, "_raw")
 YEARS = [2016, 2017, 2018, 2019, 2021, 2022, 2023]
 MIN_MINUTES = 1000   # the dataset under-records some 2020-21 appearances (e.g. Benzema 2021)
 CL_ROUND = [("semi", 5), ("quarter", 4), ("last 16", 3), ("group", 2), ("final", 6)]  # semi/quarter first: "quarter-finals" contains "final"
-FEATURES = ["minutes", "goals", "assists", "ga90", "cl_goals", "cl_assists", "cl_minutes", "cl_round",
-            "club_ppg", "peak_value_m", "age", "pos_att", "pos_mid", "pos_def", "pos_gk"]
+FEATURES_CLUB = ["minutes", "goals", "assists", "ga90", "cl_goals", "cl_assists", "cl_minutes", "cl_round",
+                 "club_ppg", "peak_value_m", "age", "pos_att", "pos_mid", "pos_def", "pos_gk"]
+FEATURES_TEAM = FEATURES_CLUB + ["tourn_stage"]
+FEATURES = FEATURES_TEAM + ["t_minutes", "t_goals", "t_assists", "t_xgxa"]
 
 
 def norm(s):
@@ -132,6 +139,42 @@ def build():
             ranks.append((r.year, hit.player_id.iloc[0], r.rank))
         else:
             unmatched.append((r.year, r.rank, r.player, len(hit)))
+    # tournament stage: match Wikipedia squad names to candidates by normalized name (any token order), same year
+    ts = pd.read_csv(os.path.join(OUT, "tournament_squads.csv"))
+    ts["tokset"] = ts.player.map(lambda x: frozenset(norm(x).replace("-", " ").split()))
+    best = ts.groupby(["award_year", "tokset"]).stage.max()
+    cand["tourn_stage"] = [best.get((y, t), 0) for y, t in zip(cand.year, cand.tokset)]
+    print(f"tournament squad players matched to candidates: {(cand.tourn_stage > 0).sum()} of {len(ts)} squad places")
+    # player-level tournament stats (StatsBomb open data: WC 2018, Euro 2020, WC 2022 only). In a squad at a
+    # tournament StatsBomb does not cover -> unknown (NaN, which LightGBM handles); in no squad -> 0.
+    sbp = pd.read_csv(os.path.join(RAW, "statsbomb_tournament_players.csv"))
+    sbp["nick"] = sbp.nickname.fillna(sbp.player_name)
+    sbp["tok_nick"] = sbp.nick.map(lambda x: frozenset(norm(x).replace("-", " ").split()))
+    sbp["tok_full"] = sbp.player_name.map(lambda x: frozenset(norm(x).replace("-", " ").split()))
+    covered = {2018: "2018 FIFA World Cup", 2021: "UEFA Euro 2020", 2023: "2022 FIFA World Cup"}
+    in_uncovered = set(zip(ts[~ts.tournament.isin(covered.values())].award_year, ts[~ts.tournament.isin(covered.values())].tokset))
+    stats_cols = {"t_minutes": "minutes", "t_goals": "goals", "t_assists": "assists", "t_xgxa": "xg_xa"}
+    for c in stats_cols:
+        cand[c] = 0.0
+    by_year = {y: g for y, g in sbp.groupby("award_year")}
+    n_hit = 0
+    for i, (y, tok) in enumerate(zip(cand.year, cand.tokset)):
+        g = by_year.get(y)
+        hit = None
+        if g is not None:
+            h = g[g.tok_nick == tok]
+            if h.empty and len(tok) >= 2:
+                h = g[g.tok_full.map(lambda f: tok <= f)]
+            if len(h) == 1:
+                hit = h.iloc[0]
+        if hit is not None:
+            n_hit += 1
+            for c, src in stats_cols.items():
+                cand.iat[i, cand.columns.get_loc(c)] = hit[src]
+        elif (y, tok) in in_uncovered:
+            for c in stats_cols:
+                cand.iat[i, cand.columns.get_loc(c)] = np.nan
+    print(f"candidates with StatsBomb tournament stats: {n_hit}; in an uncovered tournament (unknown): {cand.t_minutes.isna().sum()}")
     rk = pd.DataFrame(ranks, columns=["year", "player_id", "bd_rank"]).drop_duplicates(["year", "player_id"])
     cand = cand.merge(rk, on=["year", "player_id"], how="left")
     cand["rel"] = cand.bd_rank.map(relevance)
@@ -157,24 +200,33 @@ def main():
     print(f"candidates: {len(cand)} player-years; matched Ballon d'Or entries: {cand.bd_rank.notna().sum()} of "
           f"{cand.bd_rank.notna().sum() + len(unmatched)}; unmatched (mostly no club minutes / outside dataset): {unmatched}")
 
-    pred = np.zeros(len(cand))
     params = dict(objective="lambdarank", n_estimators=300, learning_rate=0.05, num_leaves=15, min_child_samples=10,
                   label_gain=[0, 1, 3, 7, 15, 31], verbose=-1)
-    imps = []
-    for y in YEARS:
-        tr = cand[cand.year != y].sort_values("year")
-        te = cand.index[cand.year == y]
-        m = lgb.LGBMRanker(**params).fit(tr[FEATURES], tr.rel, group=tr.groupby("year").size().values)
-        pred[te] = m.predict(cand.loc[te, FEATURES])
-        imps.append(pd.Series(m.booster_.feature_importance("gain"), index=FEATURES))
+
+    def loyo(feats):
+        """leave-one-year-out predictions and per-fold gain importances"""
+        out, imps_ = np.zeros(len(cand)), []
+        for y in YEARS:
+            tr = cand[cand.year != y].sort_values("year")
+            te = cand.index[cand.year == y]
+            m = lgb.LGBMRanker(**params).fit(tr[feats], tr.rel, group=tr.groupby("year").size().values)
+            out[te] = m.predict(cand.loc[te, feats])
+            imps_.append(pd.Series(m.booster_.feature_importance("gain"), index=feats))
+        return out, imps_
+
+    pred_club, _ = loyo(FEATURES_CLUB)
+    pred_team, _ = loyo(FEATURES_TEAM)
+    pred, imps = loyo(FEATURES)
     cand["pred"] = pred
+    cand["pred_club"] = pred_club
+    cand["pred_team"] = pred_team
     base_value = cand.peak_value_m.values
     base_ga = (cand.goals + cand.assists).values
 
     res = []
     for y in YEARS:
         rows = {"year": y}
-        for name, sc in [("model", pred), ("value", base_value), ("goals_assists", base_ga)]:
+        for name, sc in [("model", pred), ("club_only", pred_club), ("team_stage_only", pred_team), ("value", base_value), ("goals_assists", base_ga)]:
             n10, n30, tau = evaluate(cand, sc, y)
             rows.update({f"{name}_ndcg10": n10, f"{name}_ndcg30": n30, f"{name}_tau": tau})
         d = cand[cand.year == y].sort_values("pred", ascending=False)
@@ -192,19 +244,31 @@ def main():
 
     # biggest disagreements: model rank vs actual rank among the real top 30
     cand["model_rank"] = cand.groupby("year").pred.rank(ascending=False)
+    cand["club_only_rank"] = cand.groupby("year").pred_club.rank(ascending=False)
+    cand["team_stage_rank"] = cand.groupby("year").pred_team.rank(ascending=False)
     cand.drop(columns=["tokset"]).to_csv(os.path.join(OUT, "candidates.csv"), index=False)
     top = cand[cand.bd_rank.notna()].copy()
     top["gap"] = top.model_rank - top.bd_rank
-    top.sort_values("gap", ascending=False)[["year", "full_name", "bd_rank", "model_rank", "goals", "assists", "cl_round",
-                                            "peak_value_m"]].to_csv(os.path.join(OUT, "disagreements.csv"), index=False)
+    top.sort_values("gap", ascending=False)[["year", "full_name", "bd_rank", "model_rank", "club_only_rank", "tourn_stage", "t_minutes", "t_goals",
+                                            "goals", "assists", "cl_round", "peak_value_m"]].to_csv(os.path.join(OUT, "disagreements.csv"), index=False)
     lines = [f"n_years={len(YEARS)}", f"n_candidates={len(cand)}", f"n_matched_bd={int(cand.bd_rank.notna().sum())}",
              f"n_unmatched_bd={len(unmatched)}"]
-    for k in ["model", "value", "goals_assists"]:
+    for k in ["model", "club_only", "team_stage_only", "value", "goals_assists"]:
         lines += [f"{k}_mean_ndcg10={res[f'{k}_ndcg10'].mean():.3f}", f"{k}_mean_ndcg30={res[f'{k}_ndcg30'].mean():.3f}",
                   f"{k}_mean_tau={res[f'{k}_tau'].mean():.3f}"]
     lines += [f"winner_in_model_top3={int((res.actual_winner_model_rank <= 3).sum())}",
               f"winner_model_rank_1={int((res.actual_winner_model_rank == 1).sum())}",
               "top_features=" + ",".join(imp.index[:5])]
+    from scipy.stats import wilcoxon
+    for k in ["club_only", "team_stage_only", "value", "goals_assists"]:
+        diff = res["model_ndcg10"] - res[f"{k}_ndcg10"]
+        lines += [f"model_beats_{k}_years={int((diff > 0).sum())}",
+                  f"model_vs_{k}_p_one_sided={wilcoxon(res['model_ndcg10'], res[f'{k}_ndcg10'], alternative='greater').pvalue:.3f}"]
+    named = cand[cand.full_name.isin(["Luka Modrić", "Giorgio Chiellini", "Lionel Messi", "Emiliano Martínez", "Rui Patrício",
+                                      "Leonardo Bonucci", "Simon Kjær"]) & cand.bd_rank.notna()]
+    named[["year", "full_name", "bd_rank", "club_only_rank", "team_stage_rank", "model_rank", "tourn_stage", "t_minutes", "t_goals"]].sort_values(["year", "bd_rank"]).to_csv(
+        os.path.join(OUT, "tournament_misses_check.csv"), index=False)
+    print(named[["year", "full_name", "bd_rank", "club_only_rank", "team_stage_rank", "model_rank", "tourn_stage", "t_minutes", "t_goals"]].sort_values(["year", "bd_rank"]).to_string(index=False))
     open(os.path.join(OUT, "key_metrics.txt"), "w").write("\n".join(lines) + "\n")
     print("\n".join(lines))
 
