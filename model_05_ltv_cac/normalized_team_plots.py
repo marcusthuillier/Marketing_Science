@@ -39,6 +39,8 @@ df['salary_filled'] = df.apply(
     lambda r: r['salary'] if pd.notna(r['salary'])
     else LEAGUE_MIN.get(int(r['year_ID']), 0), axis=1
 )
+# CORRECTION (2026-12-13): pitchers appear in both the batting and pitching tables; count each salary once
+df = df.groupby(['player_ID','year_ID','team_ID'], as_index=False).agg(WAR=('WAR', 'sum'), salary=('salary', 'first'), salary_filled=('salary_filled', 'first'))
 
 mkt = df.groupby('year_ID').agg(
     total_war=('WAR','sum'), total_sal=('salary_filled','sum')

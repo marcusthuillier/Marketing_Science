@@ -30,12 +30,14 @@ Verdicts: **Fixed** (was unchecked; now checked, result reported) · **Checked, 
 | 5 | Missing salaries filled with the league minimum ("pre-arb players are almost always paid the minimum") | Share and pattern of missing salaries | **Partly holds**: 41% of player-seasons missing; 74% in year 1 but still 27% by year 8, and 67-69% in 2020-2022. Missing seasons hold 9.3% of all WAR | Say how much is filled and that late-career fills understate cost |
 | 10 | Pooled sentiment shift "isn't only Harden... pooling didn't manufacture a result out of noise" | Pool without Harden; day-level tests (headlines in a day are not independent) | **Fixed (does not hold)**: without Harden, VADER +0.067 -> +0.064 (p = 0.85), DistilBERT -0.019 -> -0.006 (p = 0.77). The pooled result is one event whose pre-window was trade-demand drama | Correct the pooled section; capstone lesson 2 ("three pooled showed a real one") must change |
 | 20 | Two seasons of passing data | Read | **Design choice**: stated sample; stability (r = 0.65) and lift (p = 0.0015) tested and reported. More seasons exist (2013-14 on) and would be a robustness extension, not a fix | none |
+| 2 | Newcastle: 46,000 season ticket holders, 88.4% of a typical crowd | Club statement (The Journal, Jan 2026) | **Fixed (wrong figure)**: "over 35,000 season ticket holders... approximately 70% of home fans". Spurs' 27,000 also conflicts with secondary sources (~45,000) | Per-club matchday shares withdrawn from the article |
 
-## Open
+## Corrections published (13-14 Dec 2026)
 
-| Part | Item |
-|---|---|
-| 13 | Recompute player rankings (Alba, Guidetti) from expected threat before editing |
+Each article got a dated "Update, 13 December 2026" note and in-place fixes; charts regenerated where numbers changed.
+Parts 2, 5, 6, 7, 8, 10, 11, 12, 13, 14, 15, 18, 19 republished on Medium. Capstone draft rewritten (scorecard: 10 clear,
+6 partial, 4 nulls; Part 2 -> partial, Part 10 -> null, Part 15 -> partial) and left as a draft. Lab cards updated locally
+(Website not committed).
 
 ## Design choices (stated up front, not data gaps)
 
